@@ -1,0 +1,251 @@
+:root {
+  /* Color Palette - Premium Light Theme */
+  --background: #f1f5f9;       /* Cool Gray 100 - Crisp & Clean */
+  --background-gradient: linear-gradient(to bottom right, #f1f5f9, #e2e8f0);
+  
+  /* Glass Surface - Light */
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  --surface-active: rgba(255, 255, 255, 1);
+  
+  /* Borders & Separators */
+  --glass-border: rgba(148, 163, 184, 0.2); /* Slate 400 at 20% */
+  --glass-shine: rgba(255, 255, 255, 0.6);
+  --border-subtle: rgba(148, 163, 184, 0.1);
+
+  /* Brand Colors - Vibrant Sunset Gradient */
+  --primary: #f97316;          /* Base Orange */
+  --primary-gradient: linear-gradient(135deg, #f97316 0%, #db2777 100%); /* Orange to Pink/Red */
+  --primary-glow: rgba(249, 115, 22, 0.4);
+  
+  --secondary: #10b981;        /* Emerald */
+  --secondary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  
+  --danger: #ef4444;           /* Red */
+  --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+
+  /* Text Colors */
+  --text-main: #0f172a;        /* Slate 900 - Sharp Contrast */
+  --text-muted: #64748b;       /* Slate 500 - Soft Secondary */
+  --text-on-primary: #ffffff;
+  
+  /* Spacing & Radius */
+  --radius-sm: 0.75rem;        /* Slightly rounder for modern feel */
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --container-width: 1280px;   /* Wider container */
+  
+  /* Effects */
+  --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -1px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.05), 0 4px 6px -2px rgba(15, 23, 42, 0.025);
+  --shadow-glow: 0 0 25px rgba(249, 115, 22, 0.15);
+  --backdrop-blur: blur(16px);
+}
+
+[data-theme='dark'] {
+  /* Color Palette - Premium Dark Theme */
+  --background: #020617;       /* Slate 950 - Deepest Navy */
+  --background-gradient: linear-gradient(to bottom right, #020617, #0f172a);
+  
+  /* Glass Surface - Dark */
+  --surface: rgba(30, 41, 59, 0.65); /* Slate 800 */
+  --surface-hover: rgba(51, 65, 85, 0.75); /* Slate 700 */
+  --surface-active: rgba(51, 65, 85, 0.9);
+  
+  /* Borders & Separators */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shine: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  
+  /* Text Colors */
+  --text-main: #f8fafc;        /* Slate 50 */
+  --text-muted: #94a3b8;       /* Slate 400 */
+  --text-on-primary: #ffffff;
+  
+  /* Effects */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(249, 115, 22, 0.2);
+}
+
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--background-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: 'Outfit', 'Inter', sans-serif; /* Modern Font Stack */
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Utilities */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Glass Card Component */
+.card {
+  background: var(--surface);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Hover Effects for Cards */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+  border-color: rgba(249, 115, 22, 0.3); /* Keep hint of primary */
+  background: var(--surface-hover);
+}
+
+/* Shine Effect on Hover */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--glass-shine),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  left: 150%;
+  transition: 0.7s ease-in-out;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: var(--text-on-primary);
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+  filter: brightness(1.1);
+}
+
+.btn-outline {
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-outline:hover {
+  background: var(--surface-active);
+  border-color: var(--text-main);
+}
+
+/* Grid Layout */
+.grid-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Navigation Links */
+.nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link.active {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary-gradient);
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* Typography Utilities */
+.text-gradient {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-hover);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
